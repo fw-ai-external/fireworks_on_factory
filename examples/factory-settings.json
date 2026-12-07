@@ -1,0 +1,31 @@
+{
+  "customModels": [
+    {
+      "id": "custom:fireworks-kimi-k3",
+      "displayName": "Fireworks Kimi K3",
+      "model": "accounts/fireworks/models/kimi-k3",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "${FIREWORKS_API_KEY}",
+      "provider": "generic-chat-completion-api",
+      "maxOutputTokens": 16384
+    },
+    {
+      "id": "custom:fireworks-glm-5p3",
+      "displayName": "Fireworks GLM 5.3",
+      "model": "accounts/fireworks/models/glm-5p3",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "${FIREWORKS_API_KEY}",
+      "provider": "generic-chat-completion-api",
+      "maxOutputTokens": 16384
+    },
+    {
+      "id": "custom:fireworks-glm-5p3-flash",
+      "displayName": "Fireworks GLM 5.3 Flash",
+      "model": "accounts/fireworks/models/glm-5p3-flash",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "${FIREWORKS_API_KEY}",
+      "provider": "generic-chat-completion-api",
+      "maxOutputTokens": 16384
+    }
+  ]
+}
