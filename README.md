@@ -148,6 +148,7 @@ Expected result: `all checks passed`. If a check fails, see Troubleshooting.
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
 | 401 Unauthorized | Key missing, wrong, or revoked | Re-copy from the API keys page; check `echo $FIREWORKS_API_KEY` |
+| Connect button stays disabled | BASE URL is empty (the gray `https://api.example.com/v1` is placeholder text) or a field has only whitespace | Enter `https://api.fireworks.ai/inference/v1` in BASE URL and remove trailing spaces |
 | 404 on connect | Base URL wrong | Use exactly `https://api.fireworks.ai/inference/v1` |
 | `model not found` | Model ID incomplete | Use the full `accounts/fireworks/models/...` ID |
 | Model connects but replies fail | Output cap too low or tool calling unsupported on a variant | Raise `maxOutputTokens`; switch to a flagship model |
