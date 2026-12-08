@@ -1,0 +1,44 @@
+name: check models
+
+# Validates that every model ID recommended in the README is reachable and
+# that tool calling works, using a Fireworks API key.
+#
+# Setup: add a repository secret named FIREWORKS_API_KEY.
+# Without the secret the job is skipped, so forks and first runs stay green.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 14 * * 1"  # Mondays, 14:00 UTC: catch model retirements
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      FIREWORKS_API_KEY: ${{ secrets.FIREWORKS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check key is configured
+        id: key
+        run: |
+          if [ -z "${FIREWORKS_API_KEY:-}" ]; then
+            echo "FIREWORKS_API_KEY secret not set; skipping live checks."
+            echo "have_key=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "have_key=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Reachability for every recommended model
+        if: steps.key.outputs.have_key == 'true'
+        run: ./scripts/check-free-models.sh
+
+      - name: Tool calling round trip
+        if: steps.key.outputs.have_key == 'true'
+        run: ./scripts/verify_fireworks.sh
