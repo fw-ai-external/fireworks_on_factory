@@ -130,6 +130,8 @@ Full field reference: [Factory BYOK docs](https://docs.factory.com/model-indepen
 
 Nexus accounts and keys are separate from Fireworks platform accounts. A platform key returns `403 Nexus Auto is only available on Nexus`. The Nexus CLI does not support Droid as a harness, so use this custom endpoint setup. To let `auto` use Claude or ChatGPT models, add them as [Provider Keys](https://docs.fireworks.ai/nexus/provider-keys) in Nexus. See [Nexus plans](https://docs.fireworks.ai/nexus/plans) for pricing.
 
+Factory also has its own router (Auto Model). A custom model can join it when its `settings.json` entry sets `useInRouter: true` and a `baseModelId`, subject to the org policy `allowFactoryRouterByok`. That router optimizes across Factory's whole model pool, so it is a different choice from `auto`, which routes only among Fireworks-served models per user turn.
+
 ## Best practices
 
 - **Use a large model for real work.** Factory reports that models under 30B parameters do much worse on agentic coding. The models above are all well past that.
