@@ -2,6 +2,8 @@
 
 Run open-weight coding models (Kimi K3, GLM 5.3, DeepSeek V4.1 Flash) inside [Factory](https://factory.com) Droid, served by [Fireworks AI](https://fireworks.ai).
 
+Created by [John Neil](https://github.com/jneil17).
+
 Factory is free for individual developers and supports bring-your-own-key (BYOK) through any OpenAI-compatible endpoint. Fireworks serves that API. Setup takes about five minutes and you pay Fireworks per token. The optional Nexus Auto section at the end needs a paid Nexus plan; everything else works with a plain Fireworks key.
 
 ![Droid running a Fireworks model](screenshots/04-droid-connected.png)
