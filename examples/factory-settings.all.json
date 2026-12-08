@@ -1,0 +1,167 @@
+{
+  "customModels": [
+    {
+      "id": "custom:fw-deepseek-v4p1-flash",
+      "displayName": "Fireworks \u00b7 deepseek-v4p1-flash",
+      "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "${FIREWORKS_API_KEY}",
+      "provider": "generic-chat-completion-api",
+      "maxOutputTokens": 16384,
+      "maxContextLimit": 1048576
+    },
+    {
+      "id": "custom:fw-deepseek-v4p1-flash-1017",
+      "displayName": "Fireworks \u00b7 deepseek-v4p1-flash-1017",
+      "model": "accounts/fireworks/models/deepseek-v4p1-flash-1017",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "${FIREWORKS_API_KEY}",
+      "provider": "generic-chat-completion-api",
+      "maxOutputTokens": 16384,
+      "maxContextLimit": 1048576
+    },
+    {
+      "id": "custom:fw-ember-1",
+      "displayName": "Fireworks \u00b7 ember-1",
+      "model": "accounts/fireworks/models/ember-1",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "${FIREWORKS_API_KEY}",
+      "provider": "generic-chat-completion-api",
+      "maxOutputTokens": 16384,
+      "maxContextLimit": 1048576
+    },
+    {
+      "id": "custom:fw-glm-5p3",
+      "displayName": "Fireworks \u00b7 glm-5p3",
+      "model": "accounts/fireworks/models/glm-5p3",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "${FIREWORKS_API_KEY}",
+      "provider": "generic-chat-completion-api",
+      "maxOutputTokens": 16384,
+      "maxContextLimit": 1048576,
+      "noImageSupport": true
+    },
+    {
+      "id": "custom:fw-glm-5p3-flash",
+      "displayName": "Fireworks \u00b7 glm-5p3-flash",
+      "model": "accounts/fireworks/models/glm-5p3-flash",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "${FIREWORKS_API_KEY}",
+      "provider": "generic-chat-completion-api",
+      "maxOutputTokens": 16384,
+      "maxContextLimit": 1048576
+    },
+    {
+      "id": "custom:fw-hy4-flash",
+      "displayName": "Fireworks \u00b7 hy4-flash",
+      "model": "accounts/fireworks/models/hy4-flash",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "${FIREWORKS_API_KEY}",
+      "provider": "generic-chat-completion-api",
+      "maxOutputTokens": 16384,
+      "maxContextLimit": 524288
+    },
+    {
+      "id": "custom:fw-inkling-2-mini",
+      "displayName": "Fireworks \u00b7 inkling-2-mini",
+      "model": "accounts/fireworks/models/inkling-2-mini",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "${FIREWORKS_API_KEY}",
+      "provider": "generic-chat-completion-api",
+      "maxOutputTokens": 16384,
+      "maxContextLimit": 1048576
+    },
+    {
+      "id": "custom:fw-inkling-2-small",
+      "displayName": "Fireworks \u00b7 inkling-2-small",
+      "model": "accounts/fireworks/models/inkling-2-small",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "${FIREWORKS_API_KEY}",
+      "provider": "generic-chat-completion-api",
+      "maxOutputTokens": 16384,
+      "maxContextLimit": 1048576
+    },
+    {
+      "id": "custom:fw-kimi-k3",
+      "displayName": "Fireworks \u00b7 kimi-k3",
+      "model": "accounts/fireworks/models/kimi-k3",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "${FIREWORKS_API_KEY}",
+      "provider": "generic-chat-completion-api",
+      "maxOutputTokens": 16384,
+      "maxContextLimit": 1048576
+    },
+    {
+      "id": "custom:fw-kimi-k3p1-pro",
+      "displayName": "Fireworks \u00b7 kimi-k3p1-pro",
+      "model": "accounts/fireworks/models/kimi-k3p1-pro",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "${FIREWORKS_API_KEY}",
+      "provider": "generic-chat-completion-api",
+      "maxOutputTokens": 16384,
+      "maxContextLimit": 1048576
+    },
+    {
+      "id": "custom:fw-minimax-m3",
+      "displayName": "Fireworks \u00b7 minimax-m3",
+      "model": "accounts/fireworks/models/minimax-m3",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "${FIREWORKS_API_KEY}",
+      "provider": "generic-chat-completion-api",
+      "maxOutputTokens": 16384,
+      "maxContextLimit": 512000,
+      "noImageSupport": true
+    },
+    {
+      "id": "custom:fw-muse-spark-open",
+      "displayName": "Fireworks \u00b7 muse-spark-open",
+      "model": "accounts/fireworks/models/muse-spark-open",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "${FIREWORKS_API_KEY}",
+      "provider": "generic-chat-completion-api",
+      "maxOutputTokens": 16384,
+      "maxContextLimit": 1048576
+    },
+    {
+      "id": "custom:fw-nemotron-3-ultra-nvfp4",
+      "displayName": "Fireworks \u00b7 nemotron-3-ultra-nvfp4",
+      "model": "accounts/fireworks/models/nemotron-3-ultra-nvfp4",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "${FIREWORKS_API_KEY}",
+      "provider": "generic-chat-completion-api",
+      "maxOutputTokens": 16384,
+      "maxContextLimit": 262144,
+      "noImageSupport": true
+    },
+    {
+      "id": "custom:fw-nemotron-lightning-3p5-30b-a3b",
+      "displayName": "Fireworks \u00b7 nemotron-lightning-3p5-30b-a3b",
+      "model": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "${FIREWORKS_API_KEY}",
+      "provider": "generic-chat-completion-api",
+      "maxOutputTokens": 16384,
+      "maxContextLimit": 262144,
+      "noImageSupport": true
+    },
+    {
+      "id": "custom:fw-qwen3p8-max",
+      "displayName": "Fireworks \u00b7 qwen3p8-max",
+      "model": "accounts/fireworks/models/qwen3p8-max",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "${FIREWORKS_API_KEY}",
+      "provider": "generic-chat-completion-api",
+      "maxOutputTokens": 16384
+    },
+    {
+      "id": "custom:fw-qwen4-max",
+      "displayName": "Fireworks \u00b7 qwen4-max",
+      "model": "accounts/fireworks/models/qwen4-max",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "apiKey": "${FIREWORKS_API_KEY}",
+      "provider": "generic-chat-completion-api",
+      "maxOutputTokens": 16384,
+      "maxContextLimit": 262144
+    }
+  ]
+}

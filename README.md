@@ -12,6 +12,7 @@ Factory is free for individual developers and supports bring-your-own-key (BYOK)
 - [Setup](#setup)
 - [Choose models](#choose-models)
 - [Verify](#verify)
+- [Add every Fireworks model at once](#add-every-fireworks-model-at-once)
 - [Configure from a file (CLI)](#configure-from-a-file-cli)
 - [Optional: Nexus Auto](#optional-nexus-auto)
 - [Best practices](#best-practices)
@@ -86,6 +87,27 @@ Expected output ends with `all checks passed`. It tests `glm-5p3-flash` by defau
 `scripts/check-free-models.sh` does a quick reachability pass over every model in the table, which is useful if a model is retired or renamed. CI runs both scripts weekly when a `FIREWORKS_API_KEY` repository secret is set.
 
 For a real end-to-end test, open an empty folder in Droid and paste the prompt from [`demo/TASK.md`](demo/TASK.md). The model plans, writes a small CLI with tests, and runs them.
+
+## Add every Fireworks model at once
+
+`scripts/sync_droid_models.py` reads the live Fireworks catalog, keeps public models that support tool calling, and adds them to Droid with the right context window and image support. Re-run it any time to pick up new models; it only replaces entries it created (ids starting with `custom:fw-`) and backs up your settings first.
+
+```bash
+set -a && source .env && set +a
+python3 scripts/sync_droid_models.py                 # preview
+python3 scripts/sync_droid_models.py --probe --write # add to ~/.factory/settings.json
+```
+
+Options: `--include-variants` adds Fast, Flex, Spot, and Ultra-fast IDs. `--include-auto` adds Nexus Auto. `--inline-key` stores the key itself instead of `${FIREWORKS_API_KEY}`, for the desktop app. A pre-generated list is in [`examples/factory-settings.all.json`](examples/factory-settings.all.json).
+
+To let an agent do this, the repo's [`AGENTS.md`](AGENTS.md) tells it how. In Droid, open this folder and say "update with newest models". To use it from your own project, add this to your `AGENTS.md`:
+
+```markdown
+## Fireworks models in Droid
+When I say "update Fireworks models", run:
+`python3 /path/to/fireworks_on_factory/scripts/sync_droid_models.py --probe --write`
+with FIREWORKS_API_KEY set. Then tell me to restart Factory and use a Local session.
+```
 
 ## Configure from a file (CLI)
 
@@ -162,7 +184,10 @@ Factory also has its own router (Auto Model). A custom model can join it when it
 | `README.md` | This guide |
 | `scripts/verify_fireworks.sh` | Checks key, endpoint, and tool calling |
 | `scripts/check-free-models.sh` | Reachability pass over every recommended model |
+| `scripts/sync_droid_models.py` | Adds every current Fireworks tool-calling model to Droid |
+| `AGENTS.md` | Instructions so an agent can "update with newest models" |
 | `examples/factory-settings.json` | Droid custom model config for three models |
+| `examples/factory-settings.all.json` | Generated config for every current model |
 | `demo/TASK.md` | A five-minute end-to-end task for Droid |
 | `.env.example` | Template for your local key |
 | `screenshots/` | Images used in this guide |
