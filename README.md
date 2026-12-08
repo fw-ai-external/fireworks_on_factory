@@ -77,6 +77,21 @@ Spot is meant for work that can wait (background jobs, CI, evals), not interacti
 
 Check the live model library for context windows and current prices: https://app.fireworks.ai/models. Pricing source of truth: https://docs.fireworks.ai/serverless/pricing.
 
+Once connected, the models appear under Custom Models in droid. The session must be in the Local environment, since personal custom models live in `~/.factory/settings.json` and are not available in Cloud sessions:
+
+![droid connected with a Fireworks model selected in the Local environment](screenshots/04-droid-connected.png)
+
+### Optional: Nexus Auto
+
+Nexus is Fireworks' router in front of the same OpenAI-compatible API. Add one more model to let each turn go to a Fireworks open model automatically, and to Claude or ChatGPT models when you connect those accounts.
+
+| Field | Value |
+| --- | --- |
+| Model ID | `auto` |
+| BASE URL | `https://api.fireworks.ai/inference/v1` |
+
+`auto` needs a Nexus account and a key from https://nexus.fireworks.ai/settings/api-keys. Nexus accounts are separate from Fireworks platform accounts (Pro is $8 per month, Team is $10 per seat). A plain Fireworks key gets a 403 saying Nexus Auto is only available on Nexus. You do not need the Nexus CLI here: droid is not one of its supported harnesses, so add `auto` as a custom model with the Nexus key instead. To let `auto` use Claude or ChatGPT models, connect them as Provider Keys in Nexus settings; droid's `settings.json` can also send `x-anthropic-api-key` or `x-openai-api-key` headers per request.
+
 ### 4. Optional: configure droid from a file
 
 The UI writes `~/.factory/settings.json`. You can also edit it directly. A ready-to-copy example lives at `examples/factory-settings.json`:
