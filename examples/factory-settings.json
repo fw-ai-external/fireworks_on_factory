@@ -7,7 +7,9 @@
       "baseUrl": "https://api.fireworks.ai/inference/v1",
       "apiKey": "${FIREWORKS_API_KEY}",
       "provider": "generic-chat-completion-api",
-      "maxOutputTokens": 16384
+      "maxOutputTokens": 16384,
+      "maxContextLimit": 1048576,
+      "noImageSupport": false
     },
     {
       "id": "custom:fireworks-glm-5p3",
@@ -16,7 +18,9 @@
       "baseUrl": "https://api.fireworks.ai/inference/v1",
       "apiKey": "${FIREWORKS_API_KEY}",
       "provider": "generic-chat-completion-api",
-      "maxOutputTokens": 16384
+      "maxOutputTokens": 16384,
+      "maxContextLimit": 1048576,
+      "noImageSupport": true
     },
     {
       "id": "custom:fireworks-glm-5p3-flash",
@@ -25,7 +29,9 @@
       "baseUrl": "https://api.fireworks.ai/inference/v1",
       "apiKey": "${FIREWORKS_API_KEY}",
       "provider": "generic-chat-completion-api",
-      "maxOutputTokens": 16384
+      "maxOutputTokens": 16384,
+      "maxContextLimit": 1048576,
+      "noImageSupport": false
     }
   ]
 }

@@ -101,8 +101,8 @@ def to_entry(m, api_key_value):
     }
     if m.get("context_length"):
         entry["maxContextLimit"] = int(m["context_length"])
-    if not m.get("supports_image_input"):
-        entry["noImageSupport"] = True
+    # generic-chat-completion-api defaults noImageSupport to true, so be explicit.
+    entry["noImageSupport"] = not bool(m.get("supports_image_input"))
     return entry
 
 
@@ -146,12 +146,18 @@ def main():
         catalog = api("/models", key).get("data", [])
     except urllib.error.HTTPError as e:
         sys.exit(f"Could not list models: HTTP {e.code}. Check the key.")
+    except (urllib.error.URLError, TimeoutError) as e:
+        sys.exit(f"Could not reach {BASE_URL}: {e}. Check your network.")
 
     models = select(catalog, args.include_variants, args.include_auto)
 
     if args.probe:
         alive = []
         for m in models:
+            if m["id"] == "auto":
+                print(f"SKIP  {m['id']} (needs a Nexus key)", file=sys.stderr)
+                alive.append(m)
+                continue
             ok = probe(m["id"], key)
             print(f"{'PASS' if ok else 'SKIP'}  {m['id']}", file=sys.stderr)
             if ok:
@@ -159,8 +165,14 @@ def main():
             time.sleep(0.2)
         models = alive
 
-    api_key_value = key if args.inline_key else "${FIREWORKS_API_KEY}"
-    entries = [to_entry(m, api_key_value) for m in models]
+    def key_for(m):
+        if m["id"] == "auto":
+            if args.inline_key and os.environ.get("NEXUS_API_KEY"):
+                return os.environ["NEXUS_API_KEY"]
+            return "${NEXUS_API_KEY}"
+        return key if args.inline_key else "${FIREWORKS_API_KEY}"
+
+    entries = [to_entry(m, key_for(m)) for m in models]
 
     if args.out:
         write_json(args.out, {"customModels": entries})

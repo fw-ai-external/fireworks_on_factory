@@ -36,7 +36,11 @@ Run these steps in order. Each one needs `FIREWORKS_API_KEY` in the environment.
 ## Rules
 
 - Never print, log, or commit an API key. `.env` and `internal/` are gitignored; keep it that way.
-- Only public `accounts/fireworks/...` models belong in committed files. The catalog API also returns the caller's private fine-tunes; the sync script filters them out, so do not bypass that filter.
+- Only public `accounts/fireworks/...` models belong in committed files. The catalog API also returns the caller's private fine-tunes, so the sync script filters them out; do not bypass that filter.
+- The catalog can also expose pre-release models that employee or early-access keys see. Before committing a model ID, confirm it appears on the public pricing page (https://docs.fireworks.ai/serverless/pricing). If it does not, leave it out.
+- Do not include models the changelog lists as migrating off serverless in the generated examples.
+- Spot models need a Tier 3+ account. Never treat a 403 on a Spot model as a failure.
+- For Nexus Auto, the model entry uses `${NEXUS_API_KEY}`; a Fireworks platform key returns 403 for `auto`.
 - The README model table is curated with prices. If a model in it disappears from the catalog, remove it from the table and from `scripts/check-free-models.sh`. Take prices only from https://docs.fireworks.ai/serverless/pricing and update the "as of" month.
 - Keep `examples/factory-settings.json` short (three models). The full list lives in `examples/factory-settings.all.json`.
 - Before committing, run `bash -n` on changed shell scripts and confirm JSON files parse.

@@ -30,12 +30,19 @@ for model in "${MODELS[@]}"; do
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $FIREWORKS_API_KEY" \
     -d "{\"model\":\"$model\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with the single word: ready\"}],\"max_tokens\":8}")
-  if [ "$code" = "200" ]; then
-    printf 'PASS  %s\n' "$model"
-  else
-    printf 'FAIL  %s (HTTP %s)\n' "$model" "$code"
-    failures=$((failures + 1))
-  fi
+  case "$model:$code" in
+    *:200)
+      printf 'PASS  %s\n' "$model"
+      ;;
+    *-spot:403)
+      # Spot needs a Tier 3+ account. A 403 here means the key is fine.
+      printf 'SKIP  %s (Spot needs a Tier 3+ account)\n' "$model"
+      ;;
+    *)
+      printf 'FAIL  %s (HTTP %s)\n' "$model" "$code"
+      failures=$((failures + 1))
+      ;;
+  esac
 done
 
 echo

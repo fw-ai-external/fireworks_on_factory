@@ -2,7 +2,7 @@
 
 Run open-weight coding models (Kimi K3, GLM 5.3, DeepSeek V4.1 Flash) inside [Factory](https://factory.com) Droid, served by [Fireworks AI](https://fireworks.ai).
 
-Factory is free for individual developers and supports bring-your-own-key (BYOK) through any OpenAI-compatible endpoint. Fireworks serves that API. Setup takes about five minutes and you pay Fireworks per token, with no other subscription.
+Factory is free for individual developers and supports bring-your-own-key (BYOK) through any OpenAI-compatible endpoint. Fireworks serves that API. Setup takes about five minutes and you pay Fireworks per token. The optional Nexus Auto section at the end needs a paid Nexus plan; everything else works with a plain Fireworks key.
 
 ![Droid running a Fireworks model](screenshots/04-droid-connected.png)
 
@@ -24,13 +24,22 @@ Factory is free for individual developers and supports bring-your-own-key (BYOK)
 | --- | --- |
 | Factory desktop app or Droid CLI | https://factory.com |
 | Fireworks API key (starts with `fw_`) | https://app.fireworks.ai/settings/users/api-keys |
-| `curl`, for the optional check script | preinstalled on macOS and Linux |
+| `curl`, for the check scripts | preinstalled on macOS and Linux |
+| `python3`, for the model sync script | https://www.python.org, or your package manager |
+| `git`, if you want the scripts and examples | https://git-scm.com |
+
+The UI setup needs nothing from this repo. For the scripts, clone it once:
+
+```bash
+git clone https://github.com/jneil17/fireworks_on_factory.git
+cd fireworks_on_factory
+```
 
 ## Setup
 
 **1. Create a Fireworks API key.** Open the [API keys page](https://app.fireworks.ai/settings/users/api-keys), click **Create API key**, and copy it. Fireworks shows it only once.
 
-**2. Open the connection screen in Factory.** During onboarding it appears automatically. Later, open **Settings > BYOK**. Skip the subscription options and click **Use an API key or gateway**.
+**2. Open the connection screen in Factory.** During onboarding it appears automatically. Later, open **Settings > Custom Models** and click **Add Model**. Skip the subscription options and click **Use an API key or gateway**.
 
 ![Use an API key or gateway](screenshots/01-use-api-key-or-gateway.png)
 
@@ -62,13 +71,14 @@ Add at least two: a strong model for planning and hard edits, and a cheap or fas
 | Model | Model ID | Use it for | Price (USD per 1M tokens: input / cached / output) |
 | --- | --- | --- | --- |
 | Kimi K3 | `accounts/fireworks/models/kimi-k3` | Default for agentic coding | 3.00 / 0.30 / 15.00 |
+| Kimi K3.1 Pro | `accounts/fireworks/models/kimi-k3p1-pro` | Newer Kimi, priced below K3 | 2.00 / 0.20 / 10.00 |
 | Kimi K3 Fast | `accounts/fireworks/routers/kimi-k3-fast` | Same model, faster output | 4.50 / 0.45 / 22.50 |
 | GLM 5.3 | `accounts/fireworks/models/glm-5p3` | Strong and cheaper than Kimi | 1.40 / 0.26 / 4.40 |
 | GLM 5.3 Flash | `accounts/fireworks/models/glm-5p3-flash` | Quick edits, lowest cost | 0.15 / 0.03 / 0.50 |
 | DeepSeek V4.1 Flash | `accounts/fireworks/models/deepseek-v4p1-flash` | Fast, very cheap cached input | 0.30 / 0.006 / 1.20 |
-| GLM 5.3 Spot | `accounts/fireworks/models/glm-5p3-spot` | Background or CI work, 50% off, best effort | 0.70 / 0.13 / 2.20 |
+| GLM 5.3 Spot | `accounts/fireworks/models/glm-5p3-spot` | Background or CI work, 50% off, best effort. Needs a Tier 3+ account ($500 spent or in credits); other accounts get a 403 | 0.70 / 0.13 / 2.20 |
 
-Prices are Fireworks serverless Standard rates as of December 2026. Check the [pricing page](https://docs.fireworks.ai/serverless/pricing) and [model library](https://app.fireworks.ai/models) for current prices and context windows. Spot has no availability guarantee, so keep it out of interactive sessions.
+Prices are Fireworks serverless Standard rates as of December 2026. Check the [pricing page](https://docs.fireworks.ai/serverless/pricing) and [model library](https://app.fireworks.ai/models) for current prices and context windows. Spot has no availability guarantee and works only on Tier 3+ accounts, so keep it out of interactive sessions.
 
 ## Verify
 
@@ -84,7 +94,7 @@ set -a && source .env && set +a
 
 Expected output ends with `all checks passed`. It tests `glm-5p3-flash` by default; test another model with `MODEL=accounts/fireworks/models/kimi-k3 ./scripts/verify_fireworks.sh`. Each run costs a fraction of a cent.
 
-`scripts/check-free-models.sh` does a quick reachability pass over every model in the table, which is useful if a model is retired or renamed. CI runs both scripts weekly when a `FIREWORKS_API_KEY` repository secret is set.
+`scripts/check-free-models.sh` does a quick reachability pass over every model in the table, which is useful if a model is retired or renamed. Spot is reported as skipped when the account is not entitled to it. CI runs both scripts on pushes, pull requests, and weekly when a `FIREWORKS_API_KEY` repository secret is set.
 
 For a real end-to-end test, open an empty folder in Droid and paste the prompt from [`demo/TASK.md`](demo/TASK.md). The model plans, writes a small CLI with tests, and runs them.
 
@@ -98,7 +108,9 @@ python3 scripts/sync_droid_models.py                 # preview
 python3 scripts/sync_droid_models.py --probe --write # add to ~/.factory/settings.json
 ```
 
-Options: `--include-variants` adds Fast, Flex, Spot, and Ultra-fast IDs. `--include-auto` adds Nexus Auto. `--inline-key` stores the key itself instead of `${FIREWORKS_API_KEY}`, for the desktop app. A pre-generated list is in [`examples/factory-settings.all.json`](examples/factory-settings.all.json).
+Options: `--include-variants` adds Fast, Flex, Spot, and Ultra-fast IDs. `--include-auto` adds Nexus Auto using `${NEXUS_API_KEY}`. `--inline-key` stores the key itself instead of `${FIREWORKS_API_KEY}`, for the desktop app. A pre-generated list is in [`examples/factory-settings.all.json`](examples/factory-settings.all.json).
+
+The catalog API can include pre-release models that an employee or early-access key sees but the public docs do not list. Only commit model IDs that appear on the [pricing page](https://docs.fireworks.ai/serverless/pricing).
 
 To let an agent do this, the repo's [`AGENTS.md`](AGENTS.md) tells it how. In Droid, open this folder and say "update with newest models". To use it from your own project, add this to your `AGENTS.md`:
 
@@ -150,9 +162,9 @@ Full field reference: [Factory BYOK docs](https://docs.factory.com/model-indepen
 | API key | a Nexus key from https://nexus.fireworks.ai/settings/api-keys |
 | Model ID | `auto` |
 
-Nexus accounts and keys are separate from Fireworks platform accounts. A platform key returns `403 Nexus Auto is only available on Nexus`. The Nexus CLI does not support Droid as a harness, so use this custom endpoint setup. To let `auto` use Claude or ChatGPT models, add them as [Provider Keys](https://docs.fireworks.ai/nexus/provider-keys) in Nexus. See [Nexus plans](https://docs.fireworks.ai/nexus/plans) for pricing.
+Nexus accounts and keys are separate from Fireworks platform accounts. A platform key typically returns `403 Nexus Auto is only available on Nexus`. The Nexus CLI does not support Droid as a harness, so use this custom endpoint setup. To let `auto` use Claude or ChatGPT models, add them as [Provider Keys](https://docs.fireworks.ai/nexus/provider-keys) in Nexus, or send `x-anthropic-api-key` / `x-openai-api-key` headers from Droid's `extraHeaders` block if you prefer per-request credentials. See [Nexus plans](https://docs.fireworks.ai/nexus/plans) for pricing.
 
-Factory also has its own router (Auto Model). A custom model can join it when its `settings.json` entry sets `useInRouter: true` and a `baseModelId`, subject to the org policy `allowFactoryRouterByok`. That router optimizes across Factory's whole model pool, so it is a different choice from `auto`, which routes only among Fireworks-served models per user turn.
+Factory also has its own router (Auto Model). A custom model can join it when its `settings.json` entry sets `useInRouter: true` and a `baseModelId`, subject to the org policy `allowFactoryRouterByok`. That router optimizes across Factory's whole model pool. It is a different choice from `auto`, which routes per user turn among Fireworks open models and, when you connect those accounts, Anthropic or OpenAI models.
 
 ## Best practices
 
@@ -201,6 +213,10 @@ Issues and pull requests are welcome, especially new model IDs and setup gotchas
 - [Fireworks pricing](https://docs.fireworks.ai/serverless/pricing)
 - [Fireworks prompt caching](https://docs.fireworks.ai/guides/prompt-caching)
 - [Nexus Auto](https://docs.fireworks.ai/nexus/auto)
+
+## Disclosure
+
+The author works at Fireworks AI. This is an unofficial guide. Model availability, prices, and Factory's UI change; the links above are the source of truth.
 
 ## License
 

@@ -8,7 +8,8 @@
       "apiKey": "${FIREWORKS_API_KEY}",
       "provider": "generic-chat-completion-api",
       "maxOutputTokens": 16384,
-      "maxContextLimit": 1048576
+      "maxContextLimit": 1048576,
+      "noImageSupport": false
     },
     {
       "id": "custom:fw-deepseek-v4p1-flash-1017",
@@ -18,7 +19,8 @@
       "apiKey": "${FIREWORKS_API_KEY}",
       "provider": "generic-chat-completion-api",
       "maxOutputTokens": 16384,
-      "maxContextLimit": 1048576
+      "maxContextLimit": 1048576,
+      "noImageSupport": false
     },
     {
       "id": "custom:fw-ember-1",
@@ -28,7 +30,8 @@
       "apiKey": "${FIREWORKS_API_KEY}",
       "provider": "generic-chat-completion-api",
       "maxOutputTokens": 16384,
-      "maxContextLimit": 1048576
+      "maxContextLimit": 1048576,
+      "noImageSupport": false
     },
     {
       "id": "custom:fw-glm-5p3",
@@ -49,7 +52,8 @@
       "apiKey": "${FIREWORKS_API_KEY}",
       "provider": "generic-chat-completion-api",
       "maxOutputTokens": 16384,
-      "maxContextLimit": 1048576
+      "maxContextLimit": 1048576,
+      "noImageSupport": false
     },
     {
       "id": "custom:fw-hy4-flash",
@@ -59,17 +63,8 @@
       "apiKey": "${FIREWORKS_API_KEY}",
       "provider": "generic-chat-completion-api",
       "maxOutputTokens": 16384,
-      "maxContextLimit": 524288
-    },
-    {
-      "id": "custom:fw-inkling-2-mini",
-      "displayName": "Fireworks \u00b7 inkling-2-mini",
-      "model": "accounts/fireworks/models/inkling-2-mini",
-      "baseUrl": "https://api.fireworks.ai/inference/v1",
-      "apiKey": "${FIREWORKS_API_KEY}",
-      "provider": "generic-chat-completion-api",
-      "maxOutputTokens": 16384,
-      "maxContextLimit": 1048576
+      "maxContextLimit": 524288,
+      "noImageSupport": false
     },
     {
       "id": "custom:fw-inkling-2-small",
@@ -79,7 +74,8 @@
       "apiKey": "${FIREWORKS_API_KEY}",
       "provider": "generic-chat-completion-api",
       "maxOutputTokens": 16384,
-      "maxContextLimit": 1048576
+      "maxContextLimit": 1048576,
+      "noImageSupport": false
     },
     {
       "id": "custom:fw-kimi-k3",
@@ -89,7 +85,8 @@
       "apiKey": "${FIREWORKS_API_KEY}",
       "provider": "generic-chat-completion-api",
       "maxOutputTokens": 16384,
-      "maxContextLimit": 1048576
+      "maxContextLimit": 1048576,
+      "noImageSupport": false
     },
     {
       "id": "custom:fw-kimi-k3p1-pro",
@@ -99,7 +96,8 @@
       "apiKey": "${FIREWORKS_API_KEY}",
       "provider": "generic-chat-completion-api",
       "maxOutputTokens": 16384,
-      "maxContextLimit": 1048576
+      "maxContextLimit": 1048576,
+      "noImageSupport": false
     },
     {
       "id": "custom:fw-minimax-m3",
@@ -120,29 +118,8 @@
       "apiKey": "${FIREWORKS_API_KEY}",
       "provider": "generic-chat-completion-api",
       "maxOutputTokens": 16384,
-      "maxContextLimit": 1048576
-    },
-    {
-      "id": "custom:fw-nemotron-3-ultra-nvfp4",
-      "displayName": "Fireworks \u00b7 nemotron-3-ultra-nvfp4",
-      "model": "accounts/fireworks/models/nemotron-3-ultra-nvfp4",
-      "baseUrl": "https://api.fireworks.ai/inference/v1",
-      "apiKey": "${FIREWORKS_API_KEY}",
-      "provider": "generic-chat-completion-api",
-      "maxOutputTokens": 16384,
-      "maxContextLimit": 262144,
-      "noImageSupport": true
-    },
-    {
-      "id": "custom:fw-nemotron-lightning-3p5-30b-a3b",
-      "displayName": "Fireworks \u00b7 nemotron-lightning-3p5-30b-a3b",
-      "model": "accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
-      "baseUrl": "https://api.fireworks.ai/inference/v1",
-      "apiKey": "${FIREWORKS_API_KEY}",
-      "provider": "generic-chat-completion-api",
-      "maxOutputTokens": 16384,
-      "maxContextLimit": 262144,
-      "noImageSupport": true
+      "maxContextLimit": 1048576,
+      "noImageSupport": false
     },
     {
       "id": "custom:fw-qwen3p8-max",
@@ -151,7 +128,8 @@
       "baseUrl": "https://api.fireworks.ai/inference/v1",
       "apiKey": "${FIREWORKS_API_KEY}",
       "provider": "generic-chat-completion-api",
-      "maxOutputTokens": 16384
+      "maxOutputTokens": 16384,
+      "noImageSupport": false
     },
     {
       "id": "custom:fw-qwen4-max",
@@ -161,7 +139,8 @@
       "apiKey": "${FIREWORKS_API_KEY}",
       "provider": "generic-chat-completion-api",
       "maxOutputTokens": 16384,
-      "maxContextLimit": 262144
+      "maxContextLimit": 262144,
+      "noImageSupport": false
     }
   ]
 }
