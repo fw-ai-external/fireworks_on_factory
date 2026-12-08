@@ -30,7 +30,7 @@ Factory is free for individual developers and supports bring-your-own-key (BYOK)
 The UI setup needs nothing from this repo. For the scripts, clone it once:
 
 ```bash
-git clone https://github.com/jneil17/fireworks_on_factory.git
+git clone https://github.com/fw-ai-external/fireworks_on_factory.git
 cd fireworks_on_factory
 ```
 
@@ -84,7 +84,7 @@ Prices are Fireworks serverless Standard rates as of December 2026. Check the [p
 The check script confirms your key, the endpoint, and tool calling, which is what agentic coding depends on.
 
 ```bash
-git clone https://github.com/jneil17/fireworks_on_factory.git
+git clone https://github.com/fw-ai-external/fireworks_on_factory.git
 cd fireworks_on_factory
 cp .env.example .env            # then paste your key into .env
 set -a && source .env && set +a
